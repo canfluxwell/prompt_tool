@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Render Prompt Aracı</title>
+<style>
+  :root {
+    --bg: #111a24;
+    --fg: #e2f7fc;
+    --fg-dim: #9fb6bf;
+    --accent: #e2f7fc;
+    --line: #2a3a48;
+    --card: #16212c;
+    --card-hover: #1c2a36;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Courier New', ui-monospace, monospace;
+    line-height: 1.6;
+    padding: 32px 16px 80px;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  header {
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .subtitle {
+    color: var(--fg-dim);
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+
+  .step-label {
+    font-size: 0.7rem;
+    color: var(--fg-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 18px 14px;
+    margin-bottom: 14px;
+    transition: border-color 0.15s ease;
+  }
+
+  .card:hover {
+    border-color: var(--fg-dim);
+  }
+
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .card-title .num {
+    color: var(--fg-dim);
+    font-size: 0.8rem;
+  }
+
+  .card-note {
+    font-size: 0.75rem;
+    color: var(--fg-dim);
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 150px;
+    background: #0c1218;
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    resize: vertical;
+  }
+
+  textarea:focus {
+    outline: 1px solid var(--fg-dim);
+  }
+
+  .btn-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+
+  button.copy-btn {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--fg-dim);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    letter-spacing: 0.04em;
+  }
+
+  button.copy-btn:hover {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+
+  button.copy-btn.copied {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+
+  .group-divider {
+    margin: 36px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .group-divider .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    white-space: nowrap;
+  }
+
+  .group-divider .line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 0.75rem;
+    color: var(--fg-dim);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>3D Render Prompt Aracı</h1>
+    <div class="subtitle">Greige plastic material — 8-angle multiview prompt set</div>
+  </header>
+
+  <div class="group-divider">
+    <span class="label">1 — First Image (upload reference)</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num">01</span> Front</div>
+    <div class="card-note">Upload the reference image with this message.</div>
+    <textarea readonly id="p1">Generate a 3D render of the subject from the reference image on a pure white background, made of matte light grey-beige (greige) plastic material. The material should be close to off-white plastic but slightly darker, so that every contour, shadow, and fine detail on the surface remains clearly visible. The surface must be smooth and even, with no porous or clay-like texture. There should be no specular highlights or glare, with soft and even studio lighting.
+
+Front view, camera at 0° azimuth, 0° elevation.
+
+Important: Preserve the exact form, proportions, anatomy, and all details of the subject from the reference image — do not add, remove, or alter any element. The output must have maximum clarity, sharpness, and contrast; a blurry, smoothed, low-resolution, or "clay-like" rough image is not acceptable. Do not change the material or background color beyond these instructions. The subject must be centered, isolated, and at a fixed scale within the frame.</textarea>
+    <div class="btn-row"><button class="copy-btn" data-target="p1">Copy</button></div>
+  </div>
+
+  <div class="group-divider">
+    <span class="label">2 — Other Angles (re-upload the output of #1 each time)</span>
+    <span class="line"></span>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num">02</span> Right-front 3/4</div>
+    <div class="card-note">Upload the output image from message 1 as the reference.</div>
+    <textarea readonly id="p2">Generate a 3D render of the subject from the reference image on a pure white background, made of matte light grey-beige (greige) plastic material. The material should be close to off-white plastic but slightly darker, so that every contour, shadow, and fine detail on the surface remains clearly visible. The surface must be smooth and even, with no porous or clay-like texture. There should be no specular highlights or glare, with soft and even studio lighting.
+
+Right-front 3/4 view, camera at 45° azimuth, 0° elevation. Maintain the exact same object scale, framing distance, and center position as the previous image — only the camera angle should change.
+
+Important: Preserve the exact form, proportions, anatomy, and all details of the subject from the reference image — do not add, remove, or alter any element. The output must have maximum clarity, sharpness, and contrast; a blurry, smoothed, low-resolution, or "clay-like" rough image is not acceptable. Do not change the material or background color beyond these instructions. The subject must be centered, isolated, and at a fixed scale within the frame.</textarea>
+    <div class="btn-row"><button class="copy-btn" data-target="p2">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num">03</span> Right side</div>
+    <div class="card-note">Upload the output image from message 1 as the reference.</div>
+    <textarea readonly id="p3">Generate a 3D render of the subject from the reference image on a pure white background, made of matte light grey-beige (greige) plastic material. The material should be close to off-white plastic but slightly darker, so that every contour, shadow, and fine detail on the surface remains clearly visible. The surface must be smooth and even, with no porous or clay-like texture. There should be no specular highlights or glare, with soft and even studio lighting.
+
+Right side view, camera at 90° azimuth, 0° elevation. Maintain the exact same object scale, framing distance, and center position as the previous image — only the camera angle should change.
+
+Important: Preserve the exact form, proportions, anatomy, and all details of the subject from the reference image — do not add, remove, or alter any element. The output must have maximum clarity, sharpness, and contrast; a blurry, smoothed, low-resolution, or "clay-like" rough image is not acceptable. Do not change the material or background color beyond these instructions. The subject must be centered, isolated, and at a fixed scale within the frame.</textarea>
+    <div class="btn-row"><button class="copy-btn" data-target="p3">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num">04</span> Back</div>
+    <div class="card-note">Upload the output image from message 1 as the reference.</div>
+    <textarea readonly id="p4">Generate a 3D render of the subject from the reference image on a pure white background, made of matte light grey-beige (greige) plastic material. The material should be close to off-white plastic but slightly darker, so that every contour, shadow, and fine detail on the surface remains clearly visible. The surface must be smooth and even, with no porous or clay-like texture. There should be no specular highlights or glare, with soft and even studio lighting.
+
+Back view, camera at 180° azimuth, 0° elevation. Maintain the exact same object scale, framing distance, and center position as the previous image — only the camera angle should change.
+
+Important: Preserve the exact form, proportions, anatomy, and all details of the subject from the reference image — do not add, remove, or alter any element. The output must have maximum clarity, sharpness, and contrast; a blurry, smoothed, low-resolution, or "clay-like" rough image is not acceptable. Do not change the material or background color beyond these instructions. The subject must be centered, isolated, and at a fixed scale within the frame.</textarea>
+    <div class="btn-row"><button class="copy-btn" data-target="p4">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num">05</span> Left side</div>
+    <div class="card-note">Upload the output image from message 1 as the reference.</div>
+    <textarea readonly id="p5">Generate a 3D render of the subject from the reference image on a pure white background, made of matte light grey-beige (greige) plastic material. The material should be close to off-white plastic but slightly darker, so that every contour, shadow, and fine detail on the surface remains clearly visible. The surface must be smooth and even, with no porous or clay-like texture. There should be no specular highlights or glare, with soft and even studio lighting.
+
+Left side view, camera at 270° azimuth, 0° elevation. Maintain the exact same object scale, framing distance, and center position as the previous image — only the camera angle should change.
+
+Important: Preserve the exact form, proportions, anatomy, and all details of the subject from the reference image — do not add, remove, or alter any element. The output must have maximum clarity, sharpness, and contrast; a blurry, smoothed, low-resolution, or "clay-like" rough image is not acceptable. Do not change the material or background color beyond these instructions. The subject must be centered, isolated, and at a fixed scale within the frame.</textarea>
+    <div class="btn-row"><button class="copy-btn" data-target="p5">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num">06</span> Left-front 3/4</div>
+    <div class="card-note">Upload the output image from message 1 as the reference.</div>
+    <textarea readonly id="p6">Generate a 3D render of the subject from the reference image on a pure white background, made of matte light grey-beige (greige) plastic material. The material should be close to off-white plastic but slightly darker, so that every contour, shadow, and fine detail on the surface remains clearly visible. The surface must be smooth and even, with no porous or clay-like texture. There should be no specular highlights or glare, with soft and even studio lighting.
+
+Left-front 3/4 view, camera at 315° azimuth, 0° elevation. Maintain the exact same object scale, framing distance, and center position as the previous image — only the camera angle should change.
+
+Important: Preserve the exact form, proportions, anatomy, and all details of the subject from the reference image — do not add, remove, or alter any element. The output must have maximum clarity, sharpness, and contrast; a blurry, smoothed, low-resolution, or "clay-like" rough image is not acceptable. Do not change the material or background color beyond these instructions. The subject must be centered, isolated, and at a fixed scale within the frame.</textarea>
+    <div class="btn-row"><button class="copy-btn" data-target="p6">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num">07</span> Top</div>
+    <div class="card-note">Upload the output image from message 1 as the reference.</div>
+    <textarea readonly id="p7">Generate a 3D render of the subject from the reference image on a pure white background, made of matte light grey-beige (greige) plastic material. The material should be close to off-white plastic but slightly darker, so that every contour, shadow, and fine detail on the surface remains clearly visible. The surface must be smooth and even, with no porous or clay-like texture. There should be no specular highlights or glare, with soft and even studio lighting.
+
+Top view, camera directly above the subject, looking straight down (90° elevation). Maintain the exact same object scale, framing distance, and center position as the previous image — only the camera angle should change.
+
+Important: Preserve the exact form, proportions, anatomy, and all details of the subject from the reference image — do not add, remove, or alter any element. The output must have maximum clarity, sharpness, and contrast; a blurry, smoothed, low-resolution, or "clay-like" rough image is not acceptable. Do not change the material or background color beyond these instructions. The subject must be centered, isolated, and at a fixed scale within the frame.</textarea>
+    <div class="btn-row"><button class="copy-btn" data-target="p7">Copy</button></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="num">08</span> Bottom</div>
+    <div class="card-note">Upload the output image from message 1 as the reference.</div>
+    <textarea readonly id="p8">Generate a 3D render of the subject from the reference image on a pure white background, made of matte light grey-beige (greige) plastic material. The material should be close to off-white plastic but slightly darker, so that every contour, shadow, and fine detail on the surface remains clearly visible. The surface must be smooth and even, with no porous or clay-like texture. There should be no specular highlights or glare, with soft and even studio lighting.
+
+Bottom view, camera directly below the subject, looking straight up (-90° elevation). Maintain the exact same object scale, framing distance, and center position as the previous image — only the camera angle should change.
+
+Important: Preserve the exact form, proportions, anatomy, and all details of the subject from the reference image — do not add, remove, or alter any element. The output must have maximum clarity, sharpness, and contrast; a blurry, smoothed, low-resolution, or "clay-like" rough image is not acceptable. Do not change the material or background color beyond these instructions. The subject must be centered, isolated, and at a fixed scale within the frame.</textarea>
+    <div class="btn-row"><button class="copy-btn" data-target="p8">Copy</button></div>
+  </div>
+
+  <footer>
+    Fixed greige plastic material template · 8 angles · for Hunyuan3D 3.1
+  </footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      navigator.clipboard.writeText(target.value).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
